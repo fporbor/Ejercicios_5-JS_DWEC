@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Generador de números primos</title>
+        </head>
+        <body>
+            <input type="number" placeholder="Inicio del rango" id="primero">
+            <br><br>
+            <input type="number" placeholder="Fin del rango" id="ultimo">
+            <br><br>
+            <button onclick="primos()">Generar números primos</button>
+            <br><br>
+            <h2 id="resultado"></h2>
+            <script>
+                function primos(){
+                    let x = parseInt(document.getElementById("primero").value);
+                    let y = parseInt(document.getElementById("ultimo").value);
+                    res = []
+                    for (let numero = x;numero <= y; numero++){
+                        con = 0
+                        for (let num = 2;num <= numero;num++){
+                            if (numero % num == 0){
+                            con++;
+                            }
+                        }
+                        if (con == 1){
+                            res.push(numero)
+                        }
+                    }
+                    document.getElementById("resultado").textContent = "Los numeros primos que contenidos entre " + x + " y " + y + " son: " + res;
+                    }
+            </script>
+        </body>
+    </html>

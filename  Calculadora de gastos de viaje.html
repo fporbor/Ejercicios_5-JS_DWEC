@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Calculadora de gastos de viaje</title>
+        </head>
+        <body>
+            <h1></h1>
+            <input type="text" placeholder="Dime el coste de alojamiento" id="alojamiento"/>
+            <br>
+            <br>
+            <input type="text" placeholder="Dime el coste de la alimentación" id="alimento"/>
+            <br>
+            <br>
+            <input type="text" placeholder="Dime el coste del entretenimiento" id="entre"/>
+            <br>
+            <br>
+            <button onclick="calcularTotal()">Calcular total</button>
+
+            <h2 id="resultado"></h2>
+            <script>
+                function calcularTotal(){
+                let aloj = parseFloat(document.getElementById("alojamiento").value) || 0;
+                let ali = parseFloat(document.getElementById("alimento").value) || 0;
+                let ent = parseFloat(document.getElementById("entre").value) || 0;
+                let total = aloj + ali + ent;
+
+                document.getElementById("resultado").textContent = "Gasto total: " + total + " €";
+                }
+            </script>
+        </body>
+    </html>

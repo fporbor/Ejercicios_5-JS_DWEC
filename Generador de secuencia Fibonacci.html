@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Generador de secuencia Fibonacci</title>
+        </head>
+        <body>
+            <input type="number" placeholder="Dime la longitud de Fibonacci" id="fibo">
+            <br><br>
+            <button onclick="fibonacci()">Mostrar</button>
+            <br><br>
+            <h2 id="resultado"></h2>
+            <script>
+                function fibonacci(){
+                    let numero = parseInt(document.getElementById("fibo").value);
+                    let res = [0,1] 
+                    while (numero > res.length){
+                        res.push( (res[res.length-1] + res[res.length-2]) );
+                    }
+                    document.getElementById("resultado").textContent = res.slice(0,numero);
+                }
+            </script>
+        </body>
+    </html>

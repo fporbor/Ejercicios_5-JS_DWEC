@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Calcular factorial</title>
+        </head>
+        <body>
+            <input type="number" placeholder="Dame un numero positivo" id="numero"/>
+            <button onclick="calculateFactorial()">Calcular factorial</button>
+            <h2 id="resultado"></h2>
+            <script>
+                function calculateFactorial(){
+                    let numero = document.getElementById("numero").value;
+                    let res = 1
+                    for (let x = numero; x > 1;x--){
+                        res *= x;
+                    }
+                    document.getElementById("resultado").textContent = res;
+                }
+            </script>
+        </body>
+    </html>

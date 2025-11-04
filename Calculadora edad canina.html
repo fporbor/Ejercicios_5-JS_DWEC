@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Calculadora edad canina</title>
+        </head>
+        <body>
+            <input type="number" placeholder="Edad del perro:" id="edad"/>
+            <br>
+            <br>
+            <button onclick="edad_canina()">Calcular edad del perro</button>
+
+            <h2 id="resultado"></h2>
+            <script>
+                function edad_canina(){
+                let edad = parseInt(document.getElementById("edad").value);
+                let perro = edad * 7;
+                document.getElementById("resultado").textContent = "La edad del perro es de " + perro + " años";
+                }
+            </script>
+        </body>
+    </html>

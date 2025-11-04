@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Calculadora de IMC</title>
+        </head>
+        <body>
+            <input type="text" placeholder="Dime tu peso" id="peso"/><br><br>
+            <input type="text" placeholder="Dime tu altura en metros" id="altura"/><br>
+            <br>
+            <button onclick="imc()">Calcular IMC</button>
+            <br>
+            <h2 id="resultado"></h2>
+            <script>
+                function imc(){
+                let peso = parseFloat(document.getElementById("peso").value);
+                let altura = parseFloat(document.getElementById("altura").value);
+                let imc = parseFloat((peso / (altura * altura)).toFixed(2));
+                let cla = "Peso normal"
+                if (imc < 18.5){
+                    cla = "Bajo de peso"
+                }
+                else if ((imc >= 25) && (imc <= 29.9)){
+                    cla = "Sobrepeso";
+                }
+                else if ((imc>= 30)){
+                    cla = "Obesidad";
+                }
+                document.getElementById("resultado").textContent = "Tu IMC es de " + imc+"%, Clasificación: "+cla;
+                }
+
+            </script>
+        </body>
+    </html>
